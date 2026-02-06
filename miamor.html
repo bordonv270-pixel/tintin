@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña hermosa ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #ffafbd 0%, #ffc3a0 100%);
+            overflow-x: hidden;
+            padding: 20px 0;
+        }
+
+        /* Corazones de fondo */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 77, 109, 0.4);
+            font-size: 20px;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 92%;
+            z-index: 10;
+            position: relative;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .seccion { display: none; }
+        .activa { display: block; }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; 
+            color: #d63384; 
+            font-size: 2.2rem; 
+            margin: 10px 0;
+        }
+
+        .poema {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+            white-space: pre-line;
+            margin: 15px 0;
+        }
+
+        .img-final {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 120px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #btn-inicio, #btn-si, #btn-regalo {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #btn-no { background-color: #f0f0f0; color: #888; }
+
+        /* Sección de Flores */
+        #seccion-flores {
+            display: none;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            animation: fadeIn 1s ease;
+        }
+
+        .ramo-img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .msg-flores {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #c9184a;
+            margin-top: 15px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div id="pantalla1" class="card activa">
+        <h1>Hola mi amor... ❤️</h1>
+        <p style="color: #777;">Bienvenida a este link que hice con mucho cariño para vos.</p>
+        <button id="btn-inicio">Entrar con amor</button>
+    </div>
+
+    <div id="pantalla2" class="card seccion">
+        <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+        <div class="btn-container">
+            <button id="btn-si">SÍ</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <div id="pantalla3" class="card seccion">
+        <img src="https://i.pinimg.com/736x/49/3f/fc/493ffcaca285a6d947363592908fb8c5.jpg" alt="Perrito Amor" class="img-final">
+        <h1>¡Gracias por aceptar mi niña hermosa! ❤️</h1>
+        
+        <div class="poema">
+            Te amo no por lo que siento sino por como soy cuando estoy con vos, te amo millones ❤️.
+
+            Prometo elegirte incluso cuando dude,
+            quererte con valentía y cuidarte sin ruido.
+            Gracias por llegar a mi vida
+            y quedarse siendo hogar.
+            
+            No prometo ser perfecto,
+            pero sí sincero, presente y leal.
+            Amarte aun en silencio,
+            como quien siente profundo y no se va.
+            
+            Si a veces sueño, es porque vos existís.
+            Si a veces callo, es porque te quiero de verdad.
+            Hoy te agradezco,
+            y te prometo no fallarte en lo esencial:
+            cuidar este amor todos los días.
+        </div>
+
+        <button id="btn-regalo">Tengo un regalo para vos 🎁</button>
+
+        <div id="seccion-flores">
+            <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=1000&auto=format&fit=crop" alt="Ramo de Rosas Rojas" class="ramo-img">
+            <div class="msg-flores">Un ramito de rosas para recordarte lo hermosa y perfecta que te ves todos los días. ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        const p1 = document.getElementById('pantalla1');
+        const p2 = document.getElementById('pantalla2');
+        const p3 = document.getElementById('pantalla3');
+        const btnInicio = document.getElementById('btn-inicio');
+        const btnSi = document.getElementById('btn-si');
+        const btnNo = document.getElementById('btn-no');
+        const btnRegalo = document.getElementById('btn-regalo');
+        const seccionFlores = document.getElementById('seccion-flores');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        btnInicio.onclick = () => {
+            p1.classList.remove('activa');
+            p2.classList.add('activa');
+        };
+
+        let siSize = 1.1;
+        let siPadding = 14;
+        const frasesNo = [
+            "No", "¿Segura? 🤔", "¿Piénsalo bien?", "Me vas a poner triste... 🥺", 
+            "¡Insisto!", "Mira qué grande está el SÍ", "Di que sí porfi...", 
+            "No acepto un no", "¡Casi le das al SÍ!", "¡Ya ni se ve el no! 😂"
+        ];
+        let indiceFrase = 0;
+
+        btnNo.onclick = () => {
+            siSize += 0.5;
+            siPadding += 12;
+            btnSi.style.fontSize = siSize + "rem";
+            btnSi.style.padding = `${siPadding}px ${siPadding * 2}px`;
+            indiceFrase = (indiceFrase + 1) % frasesNo.length;
+            btnNo.innerText = frasesNo[indiceFrase];
+        };
+
+        btnSi.onclick = () => {
+            p2.classList.remove('activa');
+            p3.classList.add('activa');
+            for(let i=0; i<15; i++) setTimeout(createHeart, i*100);
+        };
+
+        btnRegalo.onclick = () => {
+            btnRegalo.style.display = 'none';
+            seccionFlores.style.display = 'block';
+            setTimeout(() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 100);
+        };
+    </script>
+</body>
+</html>
